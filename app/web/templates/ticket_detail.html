@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="panel-head">
+  <div>
+    <h1>Ticket #{{ ticket.id }}</h1>
+    <p class="muted">{{ ticket.subject }} · <span class="badge {{ ticket.status }}">{{ ticket.status }}</span></p>
+  </div>
+  <form method="post" action="/admin/tickets/{{ ticket.id }}/close">
+    <button class="btn danger" type="submit">Close ticket</button>
+  </form>
+</div>
+
+<section class="panel chat-panel">
+  {% for msg in messages %}
+  <div class="chat-message {{ msg.sender_type }}">
+    <div class="sender">{{ msg.sender_type }} · {{ msg.created_at.strftime('%Y-%m-%d %H:%M') }}</div>
+    <div>{{ msg.message }}</div>
+  </div>
+  {% endfor %}
+</section>
+
+<section class="panel">
+  <h2>Reply to user</h2>
+  <form method="post" action="/admin/tickets/{{ ticket.id }}/reply" class="form">
+    <textarea name="message" rows="5" placeholder="Write answer..." required></textarea>
+    <button type="submit">Send reply</button>
+  </form>
+</section>
+{% endblock %}

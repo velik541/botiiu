@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Users</h1>
+<section class="panel">
+  <table>
+    <tr><th>ID</th><th>Telegram ID</th><th>Username</th><th>First name</th><th>Created</th></tr>
+    {% for user in users %}
+    <tr>
+      <td>#{{ user.id }}</td>
+      <td>{{ user.telegram_id or '-' }}</td>
+      <td>{{ user.username or '-' }}</td>
+      <td>{{ user.first_name or '-' }}</td>
+      <td>{{ user.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</section>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Tickets</h1>
+<p class="muted">Support requests from Telegram users</p>
+<section class="panel">
+  <table>
+    <tr><th>ID</th><th>Subject</th><th>User</th><th>Status</th><th>Priority</th><th>Created</th></tr>
+    {% for ticket in tickets %}
+    <tr>
+      <td>#{{ ticket.id }}</td>
+      <td><a href="/admin/tickets/{{ ticket.id }}">{{ ticket.subject }}</a></td>
+      <td>{% if ticket.user %}{{ ticket.user.username or ticket.user.first_name or ticket.user.telegram_id }}{% else %}-{% endif %}</td>
+      <td><span class="badge {{ ticket.status }}">{{ ticket.status }}</span></td>
+      <td>{{ ticket.priority }}</td>
+      <td>{{ ticket.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</section>
+{% endblock %}

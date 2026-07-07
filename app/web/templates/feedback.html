@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Answer Feedback</h1>
+<p class="muted">Ratings from Telegram users</p>
+<section class="panel">
+  <table>
+    <tr><th>ID</th><th>Rating</th><th>Question</th><th>Date</th></tr>
+    {% for item in feedback %}
+    <tr>
+      <td>#{{ item.id }}</td>
+      <td>{{ '👍' if item.rating == 'up' else '👎' }}</td>
+      <td>{{ questions.get(item.question_id).question if item.question_id in questions else '-' }}</td>
+      <td>{{ item.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</section>
+{% endblock %}

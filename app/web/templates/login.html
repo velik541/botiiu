@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartDesk AI Login</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="login-body">
+  <form class="login-card" method="post" action="/admin/login">
+    <div class="login-logo">🤖</div>
+    <h1>SmartDesk AI</h1>
+    <p>Admin dashboard</p>
+    {% if error %}<div class="alert">{{ error }}</div>{% endif %}
+    <label>Username</label>
+    <input name="username" value="admin">
+    <label>Password</label>
+    <input name="password" type="password" value="admin123">
+    <button type="submit">Login</button>
+    <small>Default local login: admin / admin123. Change it in .env.</small>
+  </form>
+</body>
+</html>

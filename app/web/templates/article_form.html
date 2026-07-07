@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{% if article %}Edit article{% else %}Add article{% endif %}</h1>
+<section class="panel">
+  <form class="form" method="post">
+    <label>Title</label>
+    <input name="title" value="{{ article.title if article else '' }}" required>
+    <label>Category</label>
+    <input name="category" value="{{ article.category if article else 'General' }}">
+    <label>Tags</label>
+    <input name="tags" value="{{ article.tags if article else '' }}" placeholder="password, login, billing">
+    <label>Content / Answer</label>
+    <textarea name="content" rows="10" required>{{ article.content if article else '' }}</textarea>
+    {% if article %}
+    <label class="check"><input type="checkbox" name="is_active" {% if article.is_active %}checked{% endif %}> Active</label>
+    {% endif %}
+    <button type="submit">Save</button>
+  </form>
+  {% if article %}
+  <form method="post" action="/admin/articles/{{ article.id }}/delete" onsubmit="return confirm('Delete article?')">
+    <button class="danger" type="submit">Delete</button>
+  </form>
+  {% endif %}
+</section>
+{% endblock %}

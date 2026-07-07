@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+aiogram>=3.0.0
+SQLAlchemy>=2.0.0
+python-dotenv
+Jinja2
+python-multipart
+httpx
+pytest

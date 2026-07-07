@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartDesk AI</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">🤖 SmartDesk AI</div>
+    <nav>
+      <a href="/admin">Dashboard</a>
+      <a href="/admin/tickets">Tickets</a>
+      <a href="/admin/articles">Knowledge Base</a>
+      <a href="/admin/users">Users</a>
+      <a href="/admin/feedback">Feedback</a>
+      <a href="/docs" target="_blank">API Docs</a>
+      <a href="/admin/logout">Logout</a>
+    </nav>
+  </aside>
+  <main class="content">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
